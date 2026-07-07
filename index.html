@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MOVIE Website</title>
+
+<style>
+body{
+    padding:0;
+    margin:0;
+    background-color: darkblue;
+}
+h1{
+    font-family: arial;
+}
+.container{
+    background-color: lightskyblue;
+    width:80%;
+    margin:20px auto;
+    padding:20px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px purple;
+    box-sizing: border-box;
+}
+input{
+    width: 100%;
+    margin: 10px 0;
+    padding:10px;
+    box-sizing: border-box;
+    border-radius: 5px;
+    border:1px solid lightgreen;
+}
+.movies{
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    
+}
+.card{
+    width: 200px;
+    border-radius: 5px;
+    margin:10px;
+    padding:10px;
+    background-color: white;
+    box-shadow: 0 0 5px red;
+}
+.card img{
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+</style>
+</head>
+<body>
+<center>
+<div class="container">
+<h1>HOLLYWOOD MOVIES</h1>
+<input type="text" placeholder="Search.." id="search-input" onkeyup="searchMovies()">
+<div class="movies">
+
+<div class="card">
+<img alt="image" src="https://imgix.hoyts.com.au/mx/posters/au/3bf81323-b488-4bd9-9ee7-54dc7aba0153.webp">
+<h3>Minions</h3>
+<h3>Rating: 4.0</h3>
+</div>
+
+<div class="card">
+<img alt="image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTANhGgoqQBPU1as2YJ00JZ87fj0tuLPpHF-BF54HOYiCadrbrOatysjxY&s=10">
+<h3>Mario</h3>
+<h3>Rating: 4.2</h3>
+</div>
+
+<div class="card">
+<img alt="image" src="https://m.media-amazon.com/images/M/MV5BY2U0ZTVjOTAtNzRkYi00ZWM1LTk3MGMtZWNmOTljMzE4ZjFjXkEyXkFqcGc@._V1_.jpg">
+<h3>Bad Guys</h3>
+<h3>Rating: 3.9</h3>
+</div>
+
+<div class="card">
+<img alt="image" src="https://image.api.playstation.com/vulcan/ap/rnd/202009/3021/B2aUYFC0qUAkNnjbTHRyhrg3.png">
+<h3>Spiderman</h3>
+<h3>Rating: 4.8</h3>
+</div>
+</div>
+</div>
+</center>
+
+<script>
+function searchMovies(){
+    let input = document.getElementById("search-input").value.toLowerCase();
+    let cards = document.getElementsByClassName("card");
+
+    for(let i = 0; i < cards.length; i++){
+        let title = cards[i].getElementsByTagName("h3")[0].innerHTML.toLowerCase();
+
+        if(title.indexOf(input)>-1){
+            cards[i].style.display = "";
+        }
+        else{
+            cards[i].style.display = "none";
+        }
+    }
+
+}
+
+
+</script>
+</body>
+</html>
